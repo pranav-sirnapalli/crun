@@ -1033,7 +1033,7 @@ do_remount (libcrun_container_t *container, int targetfd, const char *target, un
         }
 
       /* If it still fails and MS_RDONLY is present in the mount, try adding it.  */
-      if (current_flags & MS_RDONLY)
+      if ((current_flags & MS_RDONLY) && ! (flags & MS_RDONLY))
         ret = remount (procfd, targetfd, target, flags | remount_flags | MS_RDONLY, data);
 
       if (UNLIKELY (ret < 0))
